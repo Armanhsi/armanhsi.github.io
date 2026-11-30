@@ -243,6 +243,24 @@
           </div>
         </article>
 
+        <!-- PROJECT: Pedestrian night crossing (eye-tracking glasses) ======
+             The video lives in assets/demos/. -->
+        <article class="card glass grab">
+          <button class="card-art card-art--photo" type="button" data-case="case-ped" aria-label="Watch the pedestrian night crossing demo">
+            <img src="assets/demos/ped-night-crossing-thumb.jpg" srcset="assets/demos/ped-night-crossing-thumb.jpg 640w, assets/demos/ped-night-crossing.jpg 1280w" sizes="(max-width: 720px) 100vw, 560px" alt="Night street seen through eye-tracking glasses, with a vehicle box turned green after the pedestrian looked at it" loading="lazy" width="640" height="360">
+            <span class="art-label">Night crossing · eye-tracking glasses</span>
+            <span class="art-video">▶ Demo video</span>
+            <span class="art-open">Watch →</span>
+          </button>
+          <div class="card-body">
+            <div class="card-status"><span class="state">Field study</span></div>
+            <h3 class="card-title">Pedestrian crossing at night</h3>
+            <p class="card-text">Real street crossings recorded through eye-tracking glasses by day and night. Scene objects, gaze, head movement and sound are fused, and a model predicts whether the pedestrian will look at each approaching vehicle within the next second.</p>
+            <ul class="tags"><li>Eye-tracking glasses</li><li>Object detection</li><li>Audio</li><li>Gaze prediction</li></ul>
+            <button class="btn btn--sm" type="button" data-case="case-ped">Watch demo →</button>
+          </div>
+        </article>
+
         <!-- PROJECT: VDOT highway maintenance VR ============================ -->
         <article class="card glass grab">
           <div class="card-art">
@@ -845,6 +863,27 @@
         <dl class="case-meta">
           <div><dt>Related paper</dt><dd><a class="text-link" href="https://doi.org/10.1061/9780784486207.032" target="_blank" rel="noopener">Impact of road infrastructure and traffic scenarios on e-scooterists’ riding and gaze behavior, ICTD 2025 ↗</a></dd></div>
           <div><dt>Related paper</dt><dd><a class="text-link" href="https://doi.org/10.1061/9780784486115.047" target="_blank" rel="noopener">Performance evaluation of real-time object detection for electric scooters, ASCE Computing in Civil Engineering 2024 ↗</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case case--photos" id="case-ped" aria-labelledby="case-ped-title">
+    <div class="case-window glass">
+      <header class="case-head">
+        <div>
+          <p class="eyebrow">Demo · pedestrian crossing study</p>
+          <h2 class="case-title" id="case-ped-title">A night crossing, through the pedestrian’s eyes</h2>
+        </div>
+        <button class="case-close" type="button" aria-label="Close demo">✕</button>
+      </header>
+      <div class="case-scroll">
+        <div class="demo-stage" style="aspect-ratio: 1280 / 910">
+          <video class="demo-video" src="assets/demos/ped-night-crossing.mp4" poster="assets/demos/ped-night-crossing.jpg" controls playsinline muted loop preload="none" width="1280" height="910"></video>
+        </div>
+        <p class="demo-lede">Night crossing at an unsignalized intersection, seen from eye-tracking glasses. The overlay shows the detected scene objects, the pedestrian’s gaze point, head movement, and sound level. For each vehicle that comes into view, the model estimates the chance that the pedestrian will look at it within the next second; the box turns green once they do.</p>
+        <dl class="case-meta">
+          <div><dt>Related paper</dt><dd>Impact of Intersection Design and Lighting on Pedestrian Crossing Behavior, Transportation Research Part F (under review)</dd></div>
         </dl>
       </div>
     </div>

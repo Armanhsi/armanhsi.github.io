@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- EDIT: bump ?v= on style.css and script.js after changing them, so visitors get the new files -->
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -246,18 +246,18 @@
         <!-- PROJECT: Pedestrian night crossing (eye-tracking glasses) ======
              The video lives in assets/demos/. -->
         <article class="card glass grab">
-          <button class="card-art card-art--photo" type="button" data-case="case-ped" aria-label="Watch the pedestrian night crossing demo">
+          <button class="card-art card-art--photo" type="button" data-case="case-ped" aria-label="Watch the pedestrian crossing demos">
             <img src="assets/demos/ped-night-crossing-thumb.jpg" srcset="assets/demos/ped-night-crossing-thumb.jpg 640w, assets/demos/ped-night-crossing.jpg 1280w" sizes="(max-width: 720px) 100vw, 560px" alt="Night street seen through eye-tracking glasses, with a vehicle box turned green after the pedestrian looked at it" loading="lazy" width="640" height="360">
-            <span class="art-label">Night crossing · eye-tracking glasses</span>
-            <span class="art-video">▶ Demo video</span>
+            <span class="art-label">Street crossings · eye-tracking glasses</span>
+            <span class="art-video">▶ 2 demo videos</span>
             <span class="art-open">Watch →</span>
           </button>
           <div class="card-body">
             <div class="card-status"><span class="state">Field study</span></div>
-            <h3 class="card-title">Pedestrian crossing at night</h3>
+            <h3 class="card-title">Pedestrian street crossings, day and night</h3>
             <p class="card-text">Real street crossings recorded through eye-tracking glasses by day and night. Scene objects, gaze, head movement and sound are fused, and a model predicts whether the pedestrian will look at each approaching vehicle within the next second.</p>
             <ul class="tags"><li>Eye-tracking glasses</li><li>Object detection</li><li>Audio</li><li>Gaze prediction</li></ul>
-            <button class="btn btn--sm" type="button" data-case="case-ped">Watch demo →</button>
+            <button class="btn btn--sm" type="button" data-case="case-ped">Watch demos →</button>
           </div>
         </article>
 
@@ -872,8 +872,8 @@
     <div class="case-window glass">
       <header class="case-head">
         <div>
-          <p class="eyebrow">Demo · pedestrian crossing study</p>
-          <h2 class="case-title" id="case-ped-title">A night crossing, through the pedestrian’s eyes</h2>
+          <p class="eyebrow">Demos · pedestrian crossing study</p>
+          <h2 class="case-title" id="case-ped-title">Street crossings, through the pedestrian’s eyes</h2>
         </div>
         <button class="case-close" type="button" aria-label="Close demo">✕</button>
       </header>
@@ -882,6 +882,10 @@
           <video class="demo-video" src="assets/demos/ped-night-crossing.mp4" poster="assets/demos/ped-night-crossing.jpg" controls playsinline muted loop preload="none" width="1280" height="910"></video>
         </div>
         <p class="demo-lede">Night crossing at an unsignalized intersection, seen from eye-tracking glasses. The overlay shows the detected scene objects, the pedestrian’s gaze point, head movement, and sound level. For each vehicle that comes into view, the model estimates the chance that the pedestrian will look at it within the next second; the box turns green once they do.</p>
+        <div class="demo-stage" style="aspect-ratio: 1280 / 910">
+          <video class="demo-video" src="assets/demos/ped-day-signalized.mp4" poster="assets/demos/ped-day-signalized.jpg" controls playsinline muted loop preload="none" width="1280" height="910"></video>
+        </div>
+        <p class="demo-lede">The signalized intersection in daylight. With more traffic in view, the model gives each vehicle its own chance of being looked at within the next second. Many vehicles are never looked at directly.</p>
         <dl class="case-meta">
           <div><dt>Related paper</dt><dd>Impact of Intersection Design and Lighting on Pedestrian Crossing Behavior, Transportation Research Part F (under review)</dd></div>
         </dl>

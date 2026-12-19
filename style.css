@@ -1171,7 +1171,7 @@ a.chip--video:hover { background: var(--hot); color: #1a0703; border-color: var(
 /* ---------- RIDER featured card: live video on top, details inline ---------- */
 .card--featured.card--rider { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .card--rider > * { min-width: 0; }
-.card--rider .card-art--video { aspect-ratio: 16 / 9; min-height: 0; margin: 10px 10px 0; overflow: hidden; background: #03090f; }
+.card--rider .card-art--video { aspect-ratio: 16 / 9; min-height: 0; margin: 0 10px; overflow: hidden; background: #03090f; }
 .rider-video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .card--rider .card-body { padding-bottom: var(--s-4); }
 .card--rider .card-text { max-width: 62em; }
@@ -1184,5 +1184,5 @@ a.chip--video:hover { background: var(--hot); color: #1a0703; border-color: var(
 }
 .rider-more > .rider-sub:first-child { margin-top: var(--s-2); }
 @media (max-width: 960px) {
-  .card--rider .card-art--video { aspect-ratio: 16 / 9; margin: 10px 10px 0; }
+  .card--rider .card-art--video { aspect-ratio: 16 / 9; margin: 0 10px; }
 }

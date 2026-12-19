@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- EDIT: bump ?v= on style.css and script.js after changing them, so visitors get the new files -->
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -114,21 +114,13 @@
 
     <!-- ============ RESEARCH ============ -->
     <section id="research" class="section">
-      <div class="section-head">
-        <p class="eyebrow">[ 01 ] Research</p>
-        <h2 class="section-title">Projects</h2>
-        <!-- EDIT: section intro -->
-        <p class="section-lede">Immersive simulators, sensing pipelines and AI models that see risk coming in time to act on it.</p>
-      </div>
+      <h2 class="sr-only">Research projects</h2>
 
       <div class="project-grid">
 
         <!-- PROJECT: RIDER (featured, CHI 2027) ===========================
              Video in assets/demos/, photos in assets/projects/rider/. Everything is shown inline. -->
         <article class="card card--featured card--rider glass grab" id="rider">
-          <div class="card-art card-art--video">
-            <video class="rider-video" src="assets/demos/rider-live.mp4" poster="assets/demos/rider-live.jpg" muted loop playsinline controls preload="none" data-autoplay width="1920" height="1080" aria-label="RIDER running live on the VR bike simulator"></video>
-          </div>
           <div class="card-body">
             <div class="card-status"><span class="state">Accepted · CHI 2027</span><span>Dissertation core</span></div>
             <h3 class="card-title">RIDER: real-time multimodal risk detection for vulnerable road users</h3>
@@ -136,6 +128,9 @@
             <ul class="tags">
               <li>Eye tracking</li><li>EDA</li><li>HR / HRV</li><li>Transformers</li><li>Sequence models</li><li>Immersive VR</li>
             </ul>
+          </div>
+          <div class="card-art card-art--video">
+            <video class="rider-video" src="assets/demos/rider-live.mp4" poster="assets/demos/rider-live.jpg" muted loop playsinline controls preload="none" data-autoplay width="1920" height="1080" aria-label="RIDER running live on the VR bike simulator"></video>
           </div>
 
           <div class="rider-more">

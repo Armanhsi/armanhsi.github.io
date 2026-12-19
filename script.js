@@ -328,7 +328,7 @@
       scene.style.setProperty('--tilt-x', tilt.x.toFixed(3));
     }
     updateGaze();
-    if (signalsVisible) { stepSignals(dt); drawSignals(); }
+    if (signalsVisible && sigCanvases.length) { stepSignals(dt); drawSignals(); }
 
     if (!document.hidden) requestAnimationFrame(frame);
   }
@@ -338,8 +338,7 @@
     sizeSignalCanvases();
     if (reduceMotion) {
       drawWorld();
-      for (let i = 0; i < 200; i++) stepSignals(1 / 30);
-      drawSignals();
+      if (sigCanvases.length) { for (let i = 0; i < 200; i++) stepSignals(1 / 30); drawSignals(); }
       return;
     }
     last = performance.now();
@@ -349,7 +348,7 @@
   addEventListener('resize', () => {
     resize();
     sizeSignalCanvases();
-    if (reduceMotion) { drawWorld(); drawSignals(); }
+    if (reduceMotion) { drawWorld(); if (sigCanvases.length) drawSignals(); }
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && !reduceMotion) { last = performance.now(); requestAnimationFrame(frame); }

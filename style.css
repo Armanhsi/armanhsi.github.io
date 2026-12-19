@@ -380,10 +380,12 @@ main { position: relative; z-index: 1; }
 .hero-meta dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); }
 .hero-meta dd { margin: 2px 0 0; color: var(--ink); font-weight: 600; }
 
-.side-stack { display: grid; gap: var(--s-7); transform-style: preserve-3d; }
+.side-stack { display: grid; gap: var(--s-5); transform-style: preserve-3d; }
 .window--side { --base-ry: -14; padding: var(--s-5); }
 .window--signal { --z: 10px; animation-delay: 150ms; }
 .window--grant  { --z: -20px; animation-delay: 300ms; }
+.window--lead   { --z: 10px; animation-delay: 150ms; }
+.window--tail   { --z: -40px; animation-delay: 450ms; }
 
 .win-head {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
@@ -1076,7 +1078,7 @@ a.chip--video:hover { background: var(--hot); color: #1a0703; border-color: var(
 @media (max-width: 960px) {
   .scene { grid-template-columns: 1fr; perspective: none; }
   .window, .card { transform: none !important; }
-  .side-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .side-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
   .card--featured { grid-template-columns: 1fr; }
   .card--featured .card-art { min-height: 0; aspect-ratio: 2 / 1; margin: 10px 10px 0; }
   .scroll-hint { display: none; }

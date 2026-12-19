@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- EDIT: bump ?v= on style.css and script.js after changing them, so visitors get the new files -->
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -74,25 +74,20 @@
         </article>
 
         <div class="side-stack">
-          <!-- Live signal window (synthetic demo data) -->
-          <aside class="window window--side window--signal glass grab" aria-label="Demo of the RIDER multimodal risk stream">
+          <!-- EDIT: funding windows (hero, right side) -->
+          <aside class="window window--side window--grant window--lead glass grab">
             <div class="win-head">
-              <h2 class="win-title">RIDER · live</h2>
-              <span class="win-sub">CHI 2027</span>
+              <span class="badge">CCI Experiential Learning</span>
+              <span class="win-sub">2026 – 2027</span>
             </div>
-            <div class="signal-row"><span class="lbl">GAZE</span><canvas data-signal="gaze"></canvas><span class="val" id="v-gaze">—</span></div>
-            <div class="signal-row"><span class="lbl">EDA</span><canvas data-signal="eda"></canvas><span class="val" id="v-eda">—</span></div>
-            <div class="signal-row"><span class="lbl">HR</span><canvas data-signal="hr"></canvas><span class="val" id="v-hr">—</span></div>
-            <div class="risk" id="risk">
-              <div class="risk-top"><span>RISK INDEX</span><span class="risk-state" id="risk-state">NOMINAL</span></div>
-              <div class="risk-num" id="risk-num">0.18</div>
-              <div class="risk-bar"><i id="risk-bar"></i></div>
+            <h2 class="win-title">Immersive cyber range</h2>
+            <p>AI-driven VR training for responding to cyberattacks on critical infrastructure, with Leidos and UVA Link Lab.</p>
+            <div class="grant-foot">
+              <a class="chip" href="#research">View project</a>
             </div>
-            <p class="demo-note">Simulated stream, for illustration</p>
           </aside>
 
-          <!-- EDIT: highlighted grant / news window -->
-          <aside class="window window--side window--grant glass grab">
+                    <aside class="window window--side window--grant glass grab">
             <div class="win-head">
               <span class="badge">NSF CPS #2553776</span>
               <span class="win-sub">2026 →</span>
@@ -102,6 +97,15 @@
             <div class="grant-foot">
               <a class="chip" href="#research">View project</a>
             </div>
+          </aside>
+
+          <aside class="window window--side window--grant window--tail glass grab">
+            <div class="win-head">
+              <span class="badge">UVA SDS Futures Grant</span>
+              <span class="win-sub">2026</span>
+            </div>
+            <h2 class="win-title">Adaptive extended reality</h2>
+            <p>Applied AI and the lab’s immersive VR platform for adaptive XR research and training.</p>
           </aside>
         </div>
       </div>
@@ -568,7 +572,8 @@
           <div class="cv-panel glass grab">
             <h3 class="cv-panel-title">Research funding</h3>
             <ul class="cv-list">
-              <li><span class="badge">CCI</span><div><b>Commonwealth Cyber Initiative</b><small>Immersive cyber range · 2026 →</small></div></li>
+              <li><span class="badge">CCI</span><div><b>Commonwealth Cyber Initiative</b><small>Experiential Learning · immersive cyber range · 2026 – 2027</small></div></li>
+              <li><span class="badge">UVA</span><div><b>School of Data Science Futures Grant</b><small>Adaptive extended reality · 2026</small></div></li>
               <li><span class="badge">NSF</span><div><b>CPS-CIR #2553776</b><small>Adolescent micromobility safety · 2026 →</small></div></li>
               <li><span class="badge">VDOT</span><div><b>Virginia Department of Transportation</b><small>Two projects · 2024 →</small></div></li>
               <li><span class="badge">FHWA</span><div><b>Leidos and Federal Highway Administration</b><small>Water Street simulator · 2023 – 2024</small></div></li>
@@ -1198,6 +1203,6 @@
     <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
   </nav>
 
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
 </body>
 </html>

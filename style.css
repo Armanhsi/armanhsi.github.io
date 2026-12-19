@@ -1163,3 +1163,5 @@ a.chip--video:hover { background: var(--hot); color: #1a0703; border-color: var(
   .rider-pipe li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -19px; transform: translateX(-50%); }
   .rider-pipe li:nth-child(2)::after { content: "↓"; }
 }
+.rider-live { margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid rgba(210, 236, 255, 0.08); scroll-margin-top: 16px; }
+.rider-live > h3 { margin: 0 0 var(--s-4); font-family: var(--font-display); font-size: 20px; color: var(--ink); }

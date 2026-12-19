@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- EDIT: bump ?v= on style.css and script.js after changing them, so visitors get the new files -->
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -146,6 +146,7 @@
               <line class="a-hot a-flow" x1="512" y1="30" x2="512" y2="275"/>
               <text class="a-txt-hot" x="420" y="296">ALERT · t − 1.8 s</text>
             </svg>
+            <span class="art-video">▶ Live demo</span>
             <span class="art-open">Case study →</span>
           </button>
           <div class="card-body">
@@ -848,6 +849,7 @@
           <p class="eyebrow">Case study · ACM CHI 2027</p>
           <h2 class="case-title" id="case-rider-title">RIDER: seeing a right-hook conflict coming</h2>
         </div>
+        <a class="chip chip--video" href="#case-rider-live" data-scroll-to="case-rider-live">▶ Live demo</a>
         <button class="case-close" type="button" aria-label="Close case study">✕</button>
       </header>
 
@@ -916,6 +918,29 @@
           <li><b>Feature extraction</b><span>219 predictors</span></li>
           <li class="is-out"><b>Risk classifier</b><span>probability of a risky encounter</span></li>
         </ol>
+
+        <!-- Live prototype demo (video in assets/demos/) -->
+        <section class="rider-live" id="case-rider-live">
+          <h3>▶ The live prototype</h3>
+          <div class="demo-stage">
+            <video class="demo-video" src="assets/demos/rider-live.mp4" poster="assets/demos/rider-live.jpg" controls playsinline muted loop preload="none" width="1920" height="1080"></video>
+          </div>
+          <p class="demo-lede">RIDER running live on the VR bike simulator, through a roundabout with a protected bike lane and an intersection on a shared road.</p>
+          <div class="case-cols">
+            <div>
+              <h3>A rolling window</h3>
+              <p>A five-second window continuously collects the latest bicycle and vehicle motion, gaze, EDA and cardiac data. As new samples arrive, the window slides forward, the features update and the model recomputes the probability of a high-risk interaction.</p>
+            </div>
+            <div>
+              <h3>The dashboard</h3>
+              <p>Four panels show bike speed and heading, short-window heart rate variability (SDNN), the change in tonic EDA from baseline, and where the rider is looking. The bar on the right is the predicted risk for the next four seconds.</p>
+            </div>
+            <div>
+              <h3>Toward a closed loop</h3>
+              <p>The estimate is updated continuously as the interaction develops, not calculated once. A future system could compare it with a predefined operating threshold, the red line on the risk bar, to trigger a warning or a connected safety response.</p>
+            </div>
+          </div>
+        </section>
 
         <dl class="case-meta">
           <div><dt>Paper</dt><dd>RIDER: Rider-State-Informed Detection of Emerging Risk · ACM CHI 2027, full paper (accepted)</dd></div>

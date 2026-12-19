@@ -213,7 +213,7 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Rider risk demo stream — synthetic gaze / EDA / HR and a risk index.
+     4. RIDER demo stream — synthetic gaze / EDA / HR and a risk index.
         Purely illustrative; a hazard "event" repeats every ~9 s.
      ------------------------------------------------------------------ */
   const sigCanvases = [...document.querySelectorAll('canvas[data-signal]')];

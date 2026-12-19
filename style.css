@@ -1100,3 +1100,66 @@ a.chip--video:hover { background: var(--hot); color: #1a0703; border-color: var(
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+/* ---------- Featured card art as a button (opens the RIDER case study) ---------- */
+.card-art--btn { display: block; width: auto; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.card-art--btn:hover .art-open { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* ---------- RIDER case study ---------- */
+.rider-hero { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: var(--s-4); }
+.rider-hero figure { position: relative; margin: 0; overflow: hidden; border-radius: 16px; border: 1px solid rgba(210, 236, 255, 0.08); background: rgba(3, 9, 18, 0.7); }
+.rider-hero img { width: 100%; height: 100%; object-fit: cover; }
+.rider-photo img { object-position: 60% 30%; }
+.rider-hero figcaption {
+  position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: var(--r-pill);
+  background: rgba(3, 9, 18, 0.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink);
+}
+.rider-side { display: grid; grid-template-rows: auto 1fr; gap: var(--s-4); min-width: 0; }
+.rider-view { aspect-ratio: 1280 / 606; }
+.rider-sensors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-content: start; }
+.rider-sensors li { padding: 12px 14px; border-radius: 12px; background: rgba(5, 12, 22, 0.45); border: 1px solid rgba(210, 236, 255, 0.08); border-left: 2px solid var(--accent); }
+.rider-sensors b { display: block; font-size: 14px; color: var(--ink); }
+.rider-sensors span { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim); }
+
+.rider-timeline { margin: var(--s-6) 0 0; padding: var(--s-4); border-radius: 16px; background: rgba(3, 9, 18, 0.55); border: 1px solid rgba(210, 236, 255, 0.08); }
+.rider-timeline svg { width: 100%; height: auto; }
+.rt-bike { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rt-car { fill: none; stroke: rgba(232, 241, 250, 0.45); stroke-width: 2; stroke-dasharray: 7 7; }
+.rt-carbody { fill: rgba(232, 241, 250, 0.16); stroke: var(--ink-soft); stroke-width: 1.4; }
+.rt-zone { fill: rgba(255, 138, 107, 0.1); stroke: var(--hot); stroke-width: 1.6; stroke-dasharray: 4 5; }
+.rt-rider { fill: var(--accent); stroke: rgba(3, 9, 18, 0.9); stroke-width: 3; }
+.rt-guide { stroke: rgba(191, 208, 224, 0.3); stroke-width: 1; stroke-dasharray: 3 5; }
+.rt-obs { fill: rgba(127, 231, 255, 0.12); stroke: rgba(127, 231, 255, 0.45); }
+.rt-hor { fill: rgba(232, 241, 250, 0.05); stroke: rgba(232, 241, 250, 0.22); }
+.rt-axis { stroke: rgba(191, 208, 224, 0.45); stroke-width: 1.4; }
+.rt-dot { fill: #0b1624; stroke: var(--ink-dim); stroke-width: 2; }
+.rt-dot--on { fill: var(--accent); stroke: var(--accent); }
+.rt-dot--hot { fill: var(--hot); stroke: var(--hot); }
+.rt-head { fill: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+.rt-sub, .rt-label { fill: var(--ink-dim); font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; }
+.rt-label--on { fill: var(--accent); }
+.rt-tick { fill: var(--ink-soft); font-family: var(--font-mono); font-size: 14px; }
+.rt-hot { fill: var(--hot); font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; }
+
+.rider-pipe { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; counter-reset: step; }
+.rider-pipe li { position: relative; padding: 14px 16px; border-radius: 12px; background: rgba(5, 12, 22, 0.45); border: 1px solid rgba(210, 236, 255, 0.1); counter-increment: step; }
+.rider-pipe li::before { content: "0" counter(step); display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--accent); }
+.rider-pipe li:not(:last-child)::after { content: "→"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); color: var(--ink-dim); }
+.rider-pipe li.is-out { border-color: rgba(127, 231, 255, 0.45); background: var(--accent-wash); }
+.rider-pipe b { display: block; margin-top: 4px; font-size: 15px; color: var(--ink); }
+.rider-pipe span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .rider-hero { grid-template-columns: 1fr; }
+  .rider-photo { aspect-ratio: 4 / 3; }
+  .rider-pipe { grid-template-columns: 1fr 1fr; }
+  .rider-pipe li:nth-child(2)::after { content: none; }
+}
+@media (max-width: 520px) {
+  .rider-timeline { overflow-x: auto; padding: var(--s-3); }
+  .rider-timeline svg { min-width: 600px; }
+  .rider-pipe { grid-template-columns: 1fr; }
+  .rider-pipe li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -19px; transform: translateX(-50%); }
+  .rider-pipe li:nth-child(2)::after { content: "↓"; }
+}

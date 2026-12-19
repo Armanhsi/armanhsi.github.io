@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- EDIT: bump ?v= on style.css and script.js after changing them, so visitors get the new files -->
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -123,36 +123,12 @@
 
       <div class="project-grid">
 
-        <!-- PROJECT: RIDER (featured) ======================================
-             EDIT: to use a photo instead of the illustration, replace the <svg> with
-             <img src="assets/projects/rider.jpg" alt="..."> -->
-        <article class="card card--featured glass grab">
-          <button class="card-art card-art--btn" type="button" data-case="case-rider" aria-label="Open the RIDER case study">
-            <span class="art-label">Gaze × physiology → risk</span>
-            <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <!-- scanpath -->
-              <polyline class="a-dim" points="70,110 130,80 110,170 195,135 170,225 250,190"/>
-              <circle class="a-fill" cx="70" cy="110" r="10"/>
-              <circle class="a-fill" cx="130" cy="80" r="17"/>
-              <circle class="a-fill" cx="110" cy="170" r="8"/>
-              <circle class="a-fill" cx="195" cy="135" r="24"/>
-              <circle class="a-fill" cx="170" cy="225" r="12"/>
-              <circle class="a-hotfill" cx="250" cy="190" r="15"/>
-              <text class="a-txt" x="40" y="285">SCANPATH · 120 Hz</text>
-              <!-- signals -->
-              <text class="a-txt" x="300" y="42">GAZE</text>
-              <path class="a-line" d="M300 80 L330 80 L333 64 L368 64 L371 94 L408 94 L411 72 L448 72 L451 86 L488 86 L491 58 L520 58 L523 98 L580 98"/>
-              <text class="a-txt" x="300" y="122">EDA</text>
-              <path class="a-line" d="M300 168 Q340 166 370 163 T430 158 Q448 128 464 142 T500 146 Q520 116 536 128 T580 130"/>
-              <text class="a-txt" x="300" y="200">HR / HRV</text>
-              <path class="a-line" d="M300 238 L330 238 L336 222 L342 250 L348 238 L384 238 L390 222 L396 250 L402 238 L432 238 L438 218 L444 254 L450 238 L474 238 L480 214 L486 256 L492 238 L512 238 L518 210 L524 258 L530 238 L580 238"/>
-              <line class="a-faint" x1="300" y1="275" x2="580" y2="275"/>
-              <line class="a-hot a-flow" x1="512" y1="30" x2="512" y2="275"/>
-              <text class="a-txt-hot" x="420" y="296">ALERT · t − 1.8 s</text>
-            </svg>
-            <span class="art-video">▶ Live demo</span>
-            <span class="art-open">Case study →</span>
-          </button>
+        <!-- PROJECT: RIDER (featured, CHI 2027) ===========================
+             Video in assets/demos/, photos in assets/projects/rider/. Everything is shown inline. -->
+        <article class="card card--featured card--rider glass grab" id="rider">
+          <div class="card-art card-art--video">
+            <video class="rider-video" src="assets/demos/rider-live.mp4" poster="assets/demos/rider-live.jpg" muted loop playsinline controls preload="none" data-autoplay width="1920" height="1080" aria-label="RIDER running live on the VR bike simulator"></video>
+          </div>
           <div class="card-body">
             <div class="card-status"><span class="state">Accepted · CHI 2027</span><span>Dissertation core</span></div>
             <h3 class="card-title">RIDER: real-time multimodal risk detection for vulnerable road users</h3>
@@ -160,7 +136,95 @@
             <ul class="tags">
               <li>Eye tracking</li><li>EDA</li><li>HR / HRV</li><li>Transformers</li><li>Sequence models</li><li>Immersive VR</li>
             </ul>
-            <button class="btn btn--sm" type="button" data-case="case-rider">How RIDER works →</button>
+          </div>
+
+          <div class="rider-more">
+            <h4 class="rider-sub">The live prototype</h4>
+            <div class="case-cols">
+              <div>
+                <h3>A rolling window</h3>
+                <p>A five-second window continuously collects the latest bicycle and vehicle motion, gaze, EDA and cardiac data. As new samples arrive, the window slides forward, the features update and the model recomputes the probability of a high-risk interaction.</p>
+              </div>
+              <div>
+                <h3>The dashboard</h3>
+                <p>Four panels show bike speed and heading, short-window heart rate variability (SDNN), the change in tonic EDA from baseline, and where the rider is looking. The bar on the right is the predicted risk for the next four seconds.</p>
+              </div>
+              <div>
+                <h3>Toward a closed loop</h3>
+                <p>The estimate is updated continuously as the interaction develops, not calculated once. A future system could compare it with a predefined operating threshold, the red line on the risk bar, to trigger a warning or a connected safety response.</p>
+              </div>
+            </div>
+
+            <h4 class="rider-sub">How it works</h4>
+            <div class="rider-hero">
+            <figure class="rider-photo">
+              <img src="assets/projects/rider/lab.jpg" alt="A participant rides the instrumented bike simulator in the lab wearing a VR headset with eye tracking" loading="lazy" width="720" height="1021">
+              <figcaption class="mono">The VR bike simulator · ORCL lab</figcaption>
+            </figure>
+            <div class="rider-side">
+              <figure class="rider-view">
+                <img src="assets/projects/rider/vr-view.jpg" alt="Rider's view in VR: a car ahead and to the left is about to turn right across the protected bike lane" loading="lazy" width="1280" height="606">
+                <figcaption class="mono">Rider’s view · 4 s before the conflict</figcaption>
+              </figure>
+              <ul class="rider-sensors" aria-label="Sensors">
+                <li><b>Eye tracking</b><span>HTC Vive Pro Eye</span></li>
+                <li><b>Heart</b><span>Polar H10</span></li>
+                <li><b>Skin conductance</b><span>Grove GSR</span></li>
+                <li><b>Steering</b><span>Vive controller</span></li>
+                <li><b>Speed</b><span>Hall-effect sensor</span></li>
+              </ul>
+            </div>
+          </div>
+
+            <p class="demo-lede">A car overtakes the rider and turns right across the bike lane. From five seconds of gaze, heart, skin-conductance and motion data, RIDER estimates whether the encounter will turn risky, four seconds before the rider reaches the conflict zone.</p>
+
+            <figure class="rider-timeline">
+            <svg viewBox="0 0 900 330" role="img" aria-label="Timeline: a 5-second observation window from t0 minus 9 s to t0 minus 4 s, then a 4-second prediction horizon until the rider enters the conflict zone at t0">
+              <!-- road: bike path and turning car -->
+              <path class="rt-car" d="M60 58 H560 C640 58 690 80 712 112 L742 200"/>
+              <rect class="rt-carbody" x="508" y="44" width="56" height="28" rx="9"/>
+              <line class="rt-bike" x1="60" y1="120" x2="860" y2="120"/>
+              <path class="rt-bike" d="M850 113 L862 120 L850 127"/>
+              <circle class="rt-zone" cx="720" cy="120" r="44"/>
+              <text class="rt-hot" x="772" y="76">conflict zone</text>
+              <text class="rt-hot" x="772" y="92">r = 2 m</text>
+              <circle class="rt-rider" cx="430" cy="120" r="9"/>
+              <text class="rt-label" x="60" y="104">bike lane</text>
+              <text class="rt-label" x="60" y="44">turning car</text>
+              <line class="rt-guide" x1="430" y1="132" x2="430" y2="262"/>
+              <line class="rt-guide" x1="720" y1="164" x2="720" y2="262"/>
+              <!-- windows -->
+              <rect class="rt-obs" x="120" y="176" width="306" height="70" rx="12"/>
+              <text class="rt-head" x="273" y="204" text-anchor="middle">Observation window · 5 s</text>
+              <text class="rt-sub" x="273" y="228" text-anchor="middle">gaze · EDA · cardiac · kinematics</text>
+              <rect class="rt-hor" x="434" y="176" width="282" height="70" rx="12"/>
+              <text class="rt-head" x="575" y="204" text-anchor="middle">Prediction horizon · 4 s</text>
+              <text class="rt-sub" x="575" y="228" text-anchor="middle">lead time to act</text>
+              <!-- axis -->
+              <line class="rt-axis" x1="100" y1="262" x2="860" y2="262"/>
+              <circle class="rt-dot" cx="120" cy="262" r="7"/>
+              <circle class="rt-dot rt-dot--on" cx="430" cy="262" r="8"/>
+              <circle class="rt-dot rt-dot--hot" cx="720" cy="262" r="8"/>
+              <text class="rt-tick" x="120" y="292" text-anchor="middle">t₀ − 9 s</text>
+              <text class="rt-tick" x="430" y="292" text-anchor="middle">t₀ − 4 s</text>
+              <text class="rt-tick" x="720" y="292" text-anchor="middle">t₀</text>
+              <text class="rt-label" x="120" y="314" text-anchor="middle">window opens</text>
+              <text class="rt-label rt-label--on" x="430" y="314" text-anchor="middle">risk prediction</text>
+              <text class="rt-label" x="720" y="314" text-anchor="middle">enters conflict zone</text>
+            </svg>
+          </figure>
+
+            <ol class="rider-pipe" aria-label="Prediction pipeline">
+            <li><b>Signal processing</b><span>gaze · R–R · EDA · motion</span></li>
+            <li><b>Time alignment</b><span>5-second window</span></li>
+            <li><b>Feature extraction</b><span>219 predictors</span></li>
+            <li class="is-out"><b>Risk classifier</b><span>probability of a risky encounter</span></li>
+          </ol>
+
+            <dl class="case-meta">
+            <div><dt>Paper</dt><dd>RIDER: Rider-State-Informed Detection of Emerging Risk · ACM CHI 2027, full paper (accepted)</dd></div>
+            <div><dt>Team</dt><dd>A. Hosseini, et al. · ORCL Lab, University of Virginia</dd></div>
+          </dl>
           </div>
         </article>
 
@@ -846,115 +910,6 @@
 
   <!-- Photo viewer: In the news (opens from the News photo strip) -->
   <!-- Demo: naturalistic e-scooter ride -->
-  <!-- Case study: RIDER (ACM CHI 2027). Redrawn from the paper's graphical abstract. -->
-  <dialog class="case" id="case-rider" aria-labelledby="case-rider-title">
-    <div class="case-window glass">
-      <header class="case-head">
-        <div>
-          <p class="eyebrow">Case study · ACM CHI 2027</p>
-          <h2 class="case-title" id="case-rider-title">RIDER: seeing a right-hook conflict coming</h2>
-        </div>
-        <a class="chip chip--video" href="#case-rider-live" data-scroll-to="case-rider-live">▶ Live demo</a>
-        <button class="case-close" type="button" aria-label="Close case study">✕</button>
-      </header>
-
-      <div class="case-scroll">
-        <div class="rider-hero">
-          <figure class="rider-photo">
-            <img src="assets/projects/rider/lab.jpg" alt="A participant rides the instrumented bike simulator in the lab wearing a VR headset with eye tracking" loading="lazy" width="720" height="1021">
-            <figcaption class="mono">The VR bike simulator · ORCL lab</figcaption>
-          </figure>
-          <div class="rider-side">
-            <figure class="rider-view">
-              <img src="assets/projects/rider/vr-view.jpg" alt="Rider's view in VR: a car ahead and to the left is about to turn right across the protected bike lane" loading="lazy" width="1280" height="606">
-              <figcaption class="mono">Rider’s view · 4 s before the conflict</figcaption>
-            </figure>
-            <ul class="rider-sensors" aria-label="Sensors">
-              <li><b>Eye tracking</b><span>HTC Vive Pro Eye</span></li>
-              <li><b>Heart</b><span>Polar H10</span></li>
-              <li><b>Skin conductance</b><span>Grove GSR</span></li>
-              <li><b>Steering</b><span>Vive controller</span></li>
-              <li><b>Speed</b><span>Hall-effect sensor</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <p class="demo-lede">A car overtakes the rider and turns right across the bike lane. From five seconds of gaze, heart, skin-conductance and motion data, RIDER estimates whether the encounter will turn risky, four seconds before the rider reaches the conflict zone.</p>
-
-        <figure class="rider-timeline">
-          <svg viewBox="0 0 900 330" role="img" aria-label="Timeline: a 5-second observation window from t0 minus 9 s to t0 minus 4 s, then a 4-second prediction horizon until the rider enters the conflict zone at t0">
-            <!-- road: bike path and turning car -->
-            <path class="rt-car" d="M60 58 H560 C640 58 690 80 712 112 L742 200"/>
-            <rect class="rt-carbody" x="508" y="44" width="56" height="28" rx="9"/>
-            <line class="rt-bike" x1="60" y1="120" x2="860" y2="120"/>
-            <path class="rt-bike" d="M850 113 L862 120 L850 127"/>
-            <circle class="rt-zone" cx="720" cy="120" r="44"/>
-            <text class="rt-hot" x="772" y="76">conflict zone</text>
-            <text class="rt-hot" x="772" y="92">r = 2 m</text>
-            <circle class="rt-rider" cx="430" cy="120" r="9"/>
-            <text class="rt-label" x="60" y="104">bike lane</text>
-            <text class="rt-label" x="60" y="44">turning car</text>
-            <line class="rt-guide" x1="430" y1="132" x2="430" y2="262"/>
-            <line class="rt-guide" x1="720" y1="164" x2="720" y2="262"/>
-            <!-- windows -->
-            <rect class="rt-obs" x="120" y="176" width="306" height="70" rx="12"/>
-            <text class="rt-head" x="273" y="204" text-anchor="middle">Observation window · 5 s</text>
-            <text class="rt-sub" x="273" y="228" text-anchor="middle">gaze · EDA · cardiac · kinematics</text>
-            <rect class="rt-hor" x="434" y="176" width="282" height="70" rx="12"/>
-            <text class="rt-head" x="575" y="204" text-anchor="middle">Prediction horizon · 4 s</text>
-            <text class="rt-sub" x="575" y="228" text-anchor="middle">lead time to act</text>
-            <!-- axis -->
-            <line class="rt-axis" x1="100" y1="262" x2="860" y2="262"/>
-            <circle class="rt-dot" cx="120" cy="262" r="7"/>
-            <circle class="rt-dot rt-dot--on" cx="430" cy="262" r="8"/>
-            <circle class="rt-dot rt-dot--hot" cx="720" cy="262" r="8"/>
-            <text class="rt-tick" x="120" y="292" text-anchor="middle">t₀ − 9 s</text>
-            <text class="rt-tick" x="430" y="292" text-anchor="middle">t₀ − 4 s</text>
-            <text class="rt-tick" x="720" y="292" text-anchor="middle">t₀</text>
-            <text class="rt-label" x="120" y="314" text-anchor="middle">window opens</text>
-            <text class="rt-label rt-label--on" x="430" y="314" text-anchor="middle">risk prediction</text>
-            <text class="rt-label" x="720" y="314" text-anchor="middle">enters conflict zone</text>
-          </svg>
-        </figure>
-
-        <ol class="rider-pipe" aria-label="Prediction pipeline">
-          <li><b>Signal processing</b><span>gaze · R–R · EDA · motion</span></li>
-          <li><b>Time alignment</b><span>5-second window</span></li>
-          <li><b>Feature extraction</b><span>219 predictors</span></li>
-          <li class="is-out"><b>Risk classifier</b><span>probability of a risky encounter</span></li>
-        </ol>
-
-        <!-- Live prototype demo (video in assets/demos/) -->
-        <section class="rider-live" id="case-rider-live">
-          <h3>▶ The live prototype</h3>
-          <div class="demo-stage">
-            <video class="demo-video" src="assets/demos/rider-live.mp4" poster="assets/demos/rider-live.jpg" controls playsinline muted loop preload="none" width="1920" height="1080"></video>
-          </div>
-          <p class="demo-lede">RIDER running live on the VR bike simulator, through a roundabout with a protected bike lane and an intersection on a shared road.</p>
-          <div class="case-cols">
-            <div>
-              <h3>A rolling window</h3>
-              <p>A five-second window continuously collects the latest bicycle and vehicle motion, gaze, EDA and cardiac data. As new samples arrive, the window slides forward, the features update and the model recomputes the probability of a high-risk interaction.</p>
-            </div>
-            <div>
-              <h3>The dashboard</h3>
-              <p>Four panels show bike speed and heading, short-window heart rate variability (SDNN), the change in tonic EDA from baseline, and where the rider is looking. The bar on the right is the predicted risk for the next four seconds.</p>
-            </div>
-            <div>
-              <h3>Toward a closed loop</h3>
-              <p>The estimate is updated continuously as the interaction develops, not calculated once. A future system could compare it with a predefined operating threshold, the red line on the risk bar, to trigger a warning or a connected safety response.</p>
-            </div>
-          </div>
-        </section>
-
-        <dl class="case-meta">
-          <div><dt>Paper</dt><dd>RIDER: Rider-State-Informed Detection of Emerging Risk · ACM CHI 2027, full paper (accepted)</dd></div>
-          <div><dt>Team</dt><dd>A. Hosseini, et al. · ORCL Lab, University of Virginia</dd></div>
-        </dl>
-      </div>
-    </div>
-  </dialog>
-
   <dialog class="case case--photos" id="case-escooter" aria-labelledby="case-escooter-title">
     <div class="case-window glass">
       <header class="case-head">
@@ -1203,6 +1158,6 @@
     <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
   </nav>
 
-  <script src="script.js?v=8" defer></script>
+  <script src="script.js?v=9" defer></script>
 </body>
 </html>

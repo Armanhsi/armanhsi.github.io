@@ -307,6 +307,18 @@
     }
   }
 
+  /* Inline demo videos (data-autoplay): play muted while on screen, pause when off. */
+  const autoVideos = [...document.querySelectorAll('video[data-autoplay]')];
+  if (autoVideos.length && 'IntersectionObserver' in window && !reduceMotion) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      });
+    }, { threshold: 0.35 });
+    autoVideos.forEach((v) => vio.observe(v));
+  }
+
   /* ------------------------------------------------------------------
      5. Main loop
      ------------------------------------------------------------------ */
